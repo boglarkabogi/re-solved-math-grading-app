@@ -130,6 +130,7 @@ class Evaluation(models.Model):
         """A tanári pont az erősebb; ha nincs, a modellé."""
         return self.teacher_score if self.teacher_score is not None else self.score
 
+
 class Job(models.Model):
     """One queued piece of model work: a recognition run or an evaluation run.
 

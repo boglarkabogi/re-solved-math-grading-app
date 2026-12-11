@@ -39,7 +39,16 @@ class BenchmarkRunAdmin(admin.ModelAdmin):
 
 @admin.register(BenchmarkResult)
 class BenchmarkResultAdmin(admin.ModelAdmin):
-    list_display = ("created_at", "case_label", "topic_label", "run_model", "expected_score", "score", "confidence", "duration_ms")
+    list_display = (
+        "created_at",
+        "case_label",
+        "topic_label",
+        "run_model",
+        "expected_score",
+        "score",
+        "confidence",
+        "duration_ms",
+    )
     list_filter = ("topic_label", "expected_score", "score", "run", "run__model_name")
     search_fields = ("case__label", "topic_label", "reasoning")
     readonly_fields = ("raw_response", "reasoning", "error")

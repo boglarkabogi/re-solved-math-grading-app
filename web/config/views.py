@@ -599,6 +599,7 @@ def ocr_recognition(request, group_id, lesson_id):
         },
     )
 
+
 def _queue_state(submission):
     """What the page should say about this submission's place in the queue.
 
@@ -670,6 +671,7 @@ def job_status(request, group_id, lesson_id):
         }
     )
 
+
 @login_required
 def evaluation(request, group_id, lesson_id):
     """The evaluation step of the submission flow.
@@ -721,9 +723,9 @@ def evaluation(request, group_id, lesson_id):
             _save_feedback(request, submission)
 
             return redirect(
-            "evaluation",
-            group_id=group_id,
-            lesson_id=lesson_id,
+                "evaluation",
+                group_id=group_id,
+                lesson_id=lesson_id,
             )
 
         started = _start_evaluation(request, submission, ocr_attempt)

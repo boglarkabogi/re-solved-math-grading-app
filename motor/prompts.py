@@ -15,6 +15,7 @@ def save_system_prompt(text):
     PROMPT_PATH.write_text(cleaned, encoding="utf-8")
     return cleaned
 
+
 JSON_SCHEMA_BLOCK = """\
 Add vissza pontosan ezt a JSON-t (más szöveg ne legyen a válaszban):
 {
