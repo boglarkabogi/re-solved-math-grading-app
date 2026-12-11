@@ -10,10 +10,12 @@ from .views import (
     generate_assignment,
     generated_assignment,
     home,
+    job_status,
     leave_course,
     lesson_detail,
     ocr_recognition,
     register,
+    teacher_dashboard,
 )
 
 urlpatterns = [
@@ -46,7 +48,9 @@ urlpatterns = [
     path(
         "course/<int:group_id>/lesson/<int:lesson_id>/recognition/", ocr_recognition, name="ocr_recognition"
     ),
+    path("course/<int:group_id>/lesson/<int:lesson_id>/status/", job_status, name="job_status"),
     path("admin/", admin.site.urls),
+    path("teacher/", teacher_dashboard, name="teacher_dashboard"),
 ]
 
 if settings.DEV_TOOLS_ENABLED:

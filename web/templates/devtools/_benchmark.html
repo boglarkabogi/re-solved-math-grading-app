@@ -6,7 +6,8 @@
 
 <div
     id="benchmark-panel"
-    {% if remaining %}
+    {% if remaining and not stored%}
+        data-running
         hx-get="{% url 'devtools:benchmark-step' run.pk %}"
         hx-trigger="load"
         hx-target="#benchmark-panel"
@@ -15,6 +16,13 @@
 >
 
     <div class="dev-progress-row">
+
+        {% if stored %}
+            <span class="dev-meta">
+                {{ run.created_at|date:"m.d. H:i" }} · {{ run.model_name|default:"–" }}
+                {% if run.prompt_version %}· {{ run.prompt_version }}{% endif %}
+            </span>
+        {% endif %}
 
         <strong class="dev-number">{{ done }}/{{ run.case_count }}</strong>
 
@@ -26,8 +34,10 @@
         </div>
 
         <span class="dev-meta">
-            {% if remaining %}
+            {% if remaining and not stored %}
                 fut… még {{ remaining }} eset
+            {% elif remaining %}
+                félbehagyott futás · {{ done }} eset van meg {{ run.case_count }}-ból
             {% else %}
                 kész · egyezés: {{ run.match_count }}/{{ run.case_count }}
                 · átlagos eltérés: {{ run.mean_deviation|floatformat:3|default:"–" }}
@@ -51,7 +61,7 @@
         <tbody>
             {% for result in results %}
                 <tr>
-                    <td>{{ result.case.label }}</td>
+                    <td>{{ result.case_label|default:result.case.label|default:"–" }}</td>
                     <td class="dev-number">{{ result.expected_score }}</td>
                     <td class="dev-number">
                         {% if result.score is None %}
