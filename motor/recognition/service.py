@@ -4,6 +4,7 @@ import mimetypes
 import requests
 
 from .providers import get_ocr_model
+from .nipg import transcribe_on_nipg
 
 SYSTEM_PROMPT = """
 You are a mathematical handwriting transcription system.
@@ -49,6 +50,13 @@ def recognise_solution(
     task_text,
 ):
     model = get_ocr_model()
+
+    if model["key_name"] == "nipg_qwen":
+        return {
+            "text": transcribe_on_nipg(image_field),
+            "model_name": model["name"],
+            "model_key": model["key_name"],
+        }
 
     prompt = f"""
 The image contains a handwritten student solution.

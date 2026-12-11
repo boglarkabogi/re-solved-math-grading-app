@@ -164,6 +164,7 @@ class Job(models.Model):
     attempts = models.PositiveSmallIntegerField("próbálkozások", default=0)
     error = models.TextField("hiba", blank=True)
     worker = models.CharField("feldolgozó", max_length=80, blank=True)
+    ocr_model_key = models.CharField(blank=True, max_length=32)
 
     class Meta:
         verbose_name = "modellfuttatás"

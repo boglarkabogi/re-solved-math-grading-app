@@ -26,7 +26,8 @@ OCR_MODELS = {
         "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "url": "https://integrate.api.nvidia.com/v1/chat/completions",
         "api_key_env": "LLM_API_KEY",
-    }
+    },
+    "nipg_qwen": {"name": "Qwen/Qwen2.5-VL-7B-Instruct"},
 }
 
 
@@ -37,6 +38,10 @@ def get_ocr_model():
         raise RuntimeError(f"Unknown OCR model: {model_key}")
 
     config = OCR_MODELS[model_key].copy()
+
+    if model_key == "nipg_qwen":
+        config["key_name"] = model_key
+        return config
 
     api_key = os.getenv(config["api_key_env"])
 
