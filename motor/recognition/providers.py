@@ -22,17 +22,12 @@ OCR_MODELS = {
         "url": "https://openrouter.ai/api/v1/chat/completions",
         "api_key_env": "OPENROUTER_API_KEY",
     },
-    "nemotron": {
-        "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "url": "https://integrate.api.nvidia.com/v1/chat/completions",
-        "api_key_env": "LLM_API_KEY",
-    },
     "nipg_qwen": {"name": "Qwen/Qwen2.5-VL-7B-Instruct"},
 }
 
 
 def get_ocr_model():
-    model_key = os.getenv("OCR_MODEL", "nemotron")
+    model_key = "nipg_qwen"
 
     if model_key not in OCR_MODELS:
         raise RuntimeError(f"Unknown OCR model: {model_key}")
