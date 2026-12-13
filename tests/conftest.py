@@ -148,6 +148,7 @@ def build_answer():
     """Build a grade() answer with some fields overridden."""
     return answer
 
+
 @pytest.fixture
 def work_queue():
     """Run everything waiting in the queue, the way the worker would.

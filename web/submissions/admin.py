@@ -23,6 +23,7 @@ class SubmissionAdmin(admin.ModelAdmin):
 admin.site.register(Assignment)
 admin.site.register(Evaluation)
 
+
 @admin.register(Job)
 class JobAdmin(admin.ModelAdmin):
     """The queue, and the measurement data it leaves behind.

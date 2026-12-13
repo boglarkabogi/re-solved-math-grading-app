@@ -26,7 +26,7 @@ OCR_MODELS = {
         "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "url": "https://integrate.api.nvidia.com/v1/chat/completions",
         "api_key_env": "LLM_API_KEY",
-    }
+    },
 }
 
 

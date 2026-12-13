@@ -78,7 +78,9 @@ def test_a_graded_submission_cannot_be_evaluated_again(client, world, calls, wor
 
 
 @pytest.mark.django_db
-def test_a_missing_score_fails_the_submission_but_keeps_the_answer(client, world, calls, build_answer, work_queue):
+def test_a_missing_score_fails_the_submission_but_keeps_the_answer(
+    client, world, calls, build_answer, work_queue
+):
     calls["answer"]["value"] = build_answer(pont=None, hiba="A modell nem adott JSON választ.")
     client.force_login(world["student"])
 
@@ -210,7 +212,9 @@ def test_an_unreadable_text_is_flagged_for_the_teacher(client, world, calls, bui
 
 
 @pytest.mark.django_db
-def test_an_unreadable_text_is_flagged_even_without_the_ocr_field(client, world, calls, build_answer, work_queue):
+def test_an_unreadable_text_is_flagged_even_without_the_ocr_field(
+    client, world, calls, build_answer, work_queue
+):
     calls["answer"]["value"] = build_answer(ertelmezheto=False, ocr_hiba_gyanu=False)
     client.force_login(world["student"])
 
@@ -257,7 +261,9 @@ def test_every_allowed_score_is_kept_as_it_is(client, world, calls, build_answer
 
 
 @pytest.mark.django_db
-def test_the_reference_solution_never_reaches_the_student_page(client, world, calls, build_answer, work_queue):
+def test_the_reference_solution_never_reaches_the_student_page(
+    client, world, calls, build_answer, work_queue
+):
     """grade() echoes helyes_megoldas back, and it is stored in raw_response.
 
     The page may show the reasoning and the score, never the right answer.

@@ -86,9 +86,7 @@ class BenchmarkRun(models.Model):
     @property
     def topic_summary(self):
         """A futásban szereplő témakör, vagy 'vegyes', ha több is van."""
-        labels = sorted(
-            {label for label in self.results.values_list("topic_label", flat=True) if label}
-        )
+        labels = sorted({label for label in self.results.values_list("topic_label", flat=True) if label})
 
         if not labels:
             return "–"

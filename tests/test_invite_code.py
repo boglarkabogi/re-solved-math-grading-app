@@ -73,6 +73,7 @@ def test_the_admin_action_gives_every_selected_group_a_new_code(course, rf):
     assert group.invite_code != "OLDONE"
     assert len(group.invite_code) == 6
 
+
 @pytest.mark.django_db
 def test_a_student_cannot_join_two_groups_of_the_same_course(client, world, make_student):
     """Two groups would mean two assignments for the same lesson topic."""

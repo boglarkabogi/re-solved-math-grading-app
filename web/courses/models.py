@@ -120,9 +120,7 @@ class Class(models.Model):
 
     def save(self, *args, **kwargs):
         if self.position is None:
-            last = Class.objects.filter(group=self.group).aggregate(models.Max("position"))[
-                "position__max"
-            ]
+            last = Class.objects.filter(group=self.group).aggregate(models.Max("position"))["position__max"]
             self.position = (last or 0) + 1
 
         super().save(*args, **kwargs)

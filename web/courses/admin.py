@@ -72,7 +72,15 @@ class ClassForm(forms.ModelForm):
 @admin.register(Class)
 class ClassAdmin(admin.ModelAdmin):
     form = ClassForm
-    list_display = ("__str__", "position", "state", "counts_towards_grade", "open_now", "opened_at", "closed_at")
+    list_display = (
+        "__str__",
+        "position",
+        "state",
+        "counts_towards_grade",
+        "open_now",
+        "opened_at",
+        "closed_at",
+    )
     list_filter = ("state", "group")
     actions = ["start_now", "close_now"]
 

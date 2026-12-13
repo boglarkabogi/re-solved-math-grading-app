@@ -121,18 +121,14 @@ def _run(request, data):
         score=score,
         reasoning=result.get("indoklas") or "",
         confidence=result.get("magabiztossag"),
-        expected_score = expected,
+        expected_score=expected,
         duration_ms=duration_ms,
     )
 
     expected = data.get("expected_score")
     benchmark_case = None
     if score is not None and data.get("save_as_benchmark_case"):
-        bank_task = (
-            TaskBank.objects.filter(code=data.get("label") or "")
-            .select_related("topic")
-            .first()
-        )
+        bank_task = TaskBank.objects.filter(code=data.get("label") or "").select_related("topic").first()
         benchmark_case = BenchmarkCase.objects.create(
             label=data.get("label") or f"eset-{run.pk}",
             task_code=bank_task.code if bank_task else "",
@@ -181,6 +177,7 @@ def import_cases(request):
 
     return redirect("devtools:trial-run")
 
+
 @staff_member_required
 @require_POST
 def save_prompt(request):
@@ -200,6 +197,7 @@ def save_prompt(request):
         )
 
     return render(request, "devtools/_prompt_status.html", {"saved": True})
+
 
 @staff_member_required
 @require_POST
@@ -243,6 +241,7 @@ def benchmark_step(request, run_id):
 
     return render(request, "devtools/_benchmark.html", _benchmark_context(run))
 
+
 @staff_member_required
 def benchmark_run_detail(request, run_id):
     """Egy korábbi regressziós futás újbóli megnyitása, olvasásra.
@@ -258,6 +257,7 @@ def benchmark_run_detail(request, run_id):
         "devtools/_benchmark.html",
         {**_benchmark_context(run), "stored": True},
     )
+
 
 def _grade_case(run, case):
     started = time.monotonic()
